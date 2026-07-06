@@ -1,0 +1,65 @@
+{
+  "info": {
+    "_postman_id": "ce03c3db-9621-4774-8792-62cc56f695ca",
+    "name": "Demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12094949",
+    "_collection_link": "https://go.postman.co/collection/12094949-ce03c3db-9621-4774-8792-62cc56f695ca?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get FakeStoreApi",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const delay = Math.floor(Math.random() * (8000 - 4000 + 1)) + 4000;\r",
+              "setTimeout(() => {}, delay);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Respuesta contiene JSON válido\", function () {\r",
+              "    pm.response.to.be.withBody;\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://fakestoreapi.com/products/{{id}}",
+          "protocol": "https",
+          "host": [
+            "fakestoreapi",
+            "com"
+          ],
+          "path": [
+            "products",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

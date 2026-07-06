@@ -1,0 +1,56 @@
+{
+  "spec": "0.1.0-alpha.1",
+  "type": "summary",
+  "run_id": "1f179731-a7f3-4420-86dc-d316385f6866",
+  "window": {
+    "start": "2026-07-06T19:44:31.580Z",
+    "end": "2026-07-06T20:12:31.429Z"
+  },
+  "load": {
+    "vus": 100,
+    "duration_ms": 1680000
+  },
+  "totals": {
+    "samples": 10773,
+    "passes": 10773,
+    "fails": 0,
+    "error_rate": 0
+  },
+  "throughput": {
+    "rps_avg": 6.41
+  },
+  "latency": {
+    "unit": "ms",
+    "p50": null,
+    "p90": 216,
+    "p95": 223,
+    "p99": 250,
+    "mean": 208,
+    "max": 3268
+  },
+  "by_op": {
+    "Get FakeStoreApi": {
+      "samples": 10773,
+      "error_rate": 0,
+      "latency": {
+        "p50": null,
+        "p90": 216,
+        "p95": 223,
+        "p99": 250
+      }
+    }
+  },
+  "x_postman": {
+    "run_info": {
+      "run_number": 1,
+      "name": null,
+      "collection_name": "Demo",
+      "environment_name": "-",
+      "elapsed_time": 28
+    },
+    "load_profile": {
+      "duration": 28,
+      "type": "Peak"
+    }
+  }
+}

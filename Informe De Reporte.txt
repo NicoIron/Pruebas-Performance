@@ -1,0 +1,29 @@
+# Reporte de Pruebas 
+
+## 1. Estrategia y Diseño de la Prueba
+* **Herramienta Seleccionada:** Postman (Performance Testing).
+* **Escenario:** Simulación de carga mixta con rampa de subida (Ramp-up), meseta de estabilización y rampa de bajada.
+* **Mitigación de Concurrencia Agresiva:** Se implementó un *startup delay* aleatorio (4s - 8s) mediante código JavaScript en la fase `Pre-request` de la sección `Scripts`. Esto evita el efecto de "falsa ráfaga" y emula un comportamiento humano real.
+* **Parametrización:** Uso de un archivo `datos.json` externo para iterar dinámicamente los IDs del 1 al 19 en el endpoint `/products/{ID}` de forma aleatoria para cada Usuario Virtual (VU).
+
+## 2. Análisis de Métricas Clave (Resultados Obtenidos)
+Tras completar los 28 minutos de simulación con un pico de 100 Usuarios Virtuales, se extrajeron las siguientes métricas exactas:
+
+* **Total de solicitudes enviadas (Total requests sent):** 10,773
+* **Rendimiento promedio (Requests/second):** 6.41 RPS
+* **Tiempo de respuesta promedio (Avg. response time):** 208 ms
+* **Percentil 90 (P90):** 216 ms
+* **Percentil 95 (P95):** 223 ms
+* **Percentil 99 (P99):** 250 ms
+* **Tiempo de respuesta máximo (Max):** 3,288 ms
+* **Porcentaje de Errores (Error %):** 0.00%
+* **Porcentaje de Fallas en Tests (Failure %):** 0.00%
+
+### Evidencia Visual
+![Gráfica de Resultados de Performance](grafica-resultados.png)
+
+## 3. Conclusiones del Rendimiento
+* **Comportamiento Estable:** La línea azul (*Avg response time*) se mantuvo totalmente plana y constante (alrededor de los 208 ms) durante las tres fases (subida, meseta de 100 usuarios virtuales y bajada). Esto demuestra que el servidor de FakeStoreAPI soportó la carga sin degradar su rendimiento.
+* **Efectividad del Delay:** El script de retraso aleatorio entre 4 y 8 segundos funcionó sin problemas. Distribuyó el tráfico de forma homogénea, evitando picos drásticos de saturación o bloqueos por límite de peticiones (*Rate Limiting*), logrando un **0.00% de errores** en las 10,773 peticiones.
+* **Pico Aislado:** El tiempo máximo registrado de 3,288 ms representa un evento aislado (probablemente al inicio de la concurrencia o por latencia de mi red), pero al ver que el P99 se plantó en apenas 250 ms, se confirma que el 99% de las peticiones tardaron un tiempo óptimo.
+
